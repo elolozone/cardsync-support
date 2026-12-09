@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CardSync — Politique de confidentialité</title>
-<meta name="description" content="Politique de confidentialité de CardSync : aucune donnée collectée.">
+<meta name="description" content="Politique de confidentialité de CardSync : rien qui vous identifie.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,14 +14,15 @@
   <div class="marque">✓</div>
   <div>
     <h1>Politique de confidentialité</h1>
-    <p>CardSync · dernière mise à jour : 20 octobre 2026</p>
+    <p>CardSync · dernière mise à jour : 9 décembre 2026</p>
   </div>
 </header>
 
 <div class="encadre">
-  <p><strong>CardSync ne collecte aucune donnée.</strong> Pas de compte, pas de suivi,
-  pas de publicité, aucune analytique. Aucune information ne nous est transmise. Vos
-  fichiers ne vont que là où vous les envoyez. Pour se connecter en SSH à un serveur
+  <p><strong>CardSync ne collecte rien qui vous identifie.</strong> Pas de compte, pas de
+  suivi, pas de publicité, aucune analytique. Une seule information peut nous parvenir,
+  jusqu'au 31 mars 2027 : votre réponse au sondage proposé dans l'app, si vous choisissez
+  d'y répondre (voir <a href="#sondage">« Sondage »</a>). Vos fichiers ne vont que là où vous les envoyez. Pour se connecter en SSH à un serveur
   SFTP, l'app embarque des bibliothèques libres publiées par Apple (SwiftNIO,
   swift-crypto) : elles ne collectent rien, et leurs licences se lisent dans l'app.</p>
 </div>
@@ -43,8 +44,8 @@ Rien d'autre. Vos fichiers ne vont jamais ailleurs que sur vos propres supports 
 propres comptes.</p>
 
 <h2>Utilisation du réseau</h2>
-<p>CardSync ne contacte aucun serveur qui nous appartiendrait : nous n'en avons pas. Du
-trafic peut avoir lieu dans quatre cas, et toujours entre votre appareil et vos propres
+<p>En dehors du sondage décrit plus bas, CardSync ne contacte aucun serveur qui nous
+appartiendrait : nous n'en avons pas. Du trafic peut avoir lieu dans quatre cas, et toujours entre votre appareil et vos propres
 comptes :</p>
 <ul>
   <li>si vous choisissez comme destination un <strong>serveur S3 que vous avez
@@ -73,12 +74,30 @@ serveur que vous avez choisi. Rien ne transite par nous, et nous n'avons accès 
 demande d'autoriser CardSync à y accéder. L'app ne s'en sert que pour joindre ce
 serveur.</p>
 
+<h2 id="sondage">Sondage (jusqu'au 31 mars 2027)</h2>
+<p>CardSync peut vous demander, deux fois au plus, quelle fonctionnalité vous aimeriez voir
+en premier. Répondre est facultatif. Si vous votez, l'app envoie trois informations, et rien
+d'autre : l'identifiant du sondage, la fonctionnalité choisie et la langue de l'app
+(français ou anglais). Aucun identifiant d'appareil ni de compte, aucun cookie, ni la
+version de l'app ni le modèle de l'appareil.</p>
+<p>La réponse est reçue par un script Google Apps Script, qui l'enregistre avec sa date de
+réception dans une feuille de calcul Google à laquelle nous seuls avons accès. Google, qui
+héberge ce service, voit passer la connexion comme pour n'importe quel site ; notre script,
+lui, ne reçoit pas l'adresse IP de l'appareil.</p>
+<p>Les réponses servent uniquement à décider de l'ordre des prochaines fonctionnalités. Le
+détail des votes est effacé une fois cette décision prise, au plus tard le 31 décembre
+2027 ; seul le total par fonctionnalité est gardé. À partir du 1er avril 2027, l'app
+n'affiche plus le sondage et n'envoie plus rien, quelle que soit sa version.</p>
+
 <h2>Ce qui est enregistré sur votre appareil</h2>
 <p>L'app conserve, sur l'appareil et uniquement là :</p>
 <ul>
   <li>la liste de vos synchros — les dossiers choisis et leurs réglages ;</li>
   <li>un historique des dernières exécutions — nombre de fichiers, volume, durée,
   erreurs ;</li>
+  <li>tant que le sondage dure : l'ordre dans lequel ses propositions vous sont montrées,
+  le nombre de fois où il vous a été présenté, et votre vote si vous en avez donné un,
+  avec les dates correspondantes ;</li>
   <li>la liste des serveurs que vous avez ajoutés — pour S3, l'adresse, le nom du bucket
   et l'identifiant de clé ; pour SFTP, l'adresse, le port, le nom d'utilisateur, le
   dossier et l'empreinte de la clé du serveur (une information que le serveur donne à

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CardSync — Privacy Policy</title>
-<meta name="description" content="CardSync privacy policy: no data collected.">
+<meta name="description" content="CardSync privacy policy: nothing that identifies you.">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -14,13 +14,15 @@
   <div class="marque">✓</div>
   <div>
     <h1>Privacy Policy</h1>
-    <p>CardSync · last updated: 20 October 2026</p>
+    <p>CardSync · last updated: 9 December 2026</p>
   </div>
 </header>
 
 <div class="encadre">
-  <p><strong>CardSync collects no data.</strong> No account, no tracking, no advertising,
-  no analytics. Nothing is sent to us. Your files only go where you send them. To connect
+  <p><strong>CardSync collects nothing that identifies you.</strong> No account, no
+  tracking, no advertising, no analytics. Only one piece of information can reach us, until
+  31 March 2027: your answer to the survey offered in the app, if you choose to answer (see
+  <a href="#survey">“Survey”</a>). Your files only go where you send them. To connect
   over SSH to an SFTP server, the app includes open-source libraries published by Apple
   (SwiftNIO, swift-crypto): they collect nothing, and their licenses can be read in the
   app.</p>
@@ -42,7 +44,8 @@ folder, or an S3 or SFTP server you added yourself. Nothing else. Your files nev
 anywhere but your own storage and your own accounts.</p>
 
 <h2>Network use</h2>
-<p>CardSync contacts no server of ours: we have none. Traffic can happen in four cases,
+<p>Apart from the survey described below, CardSync contacts no server of ours: we have
+none. Traffic can happen in four cases,
 always between your device and your own accounts:</p>
 <ul>
   <li>if you pick <strong>an S3 server you added</strong> as the destination, the app
@@ -68,11 +71,28 @@ chose. Nothing passes through us, and we have access to nothing.</p>
 <p>If your server is on your local network — a NAS, a computer — iOS asks you to let
 CardSync access it. The app uses that only to reach that server.</p>
 
+<h2 id="survey">Survey (until 31 March 2027)</h2>
+<p>CardSync may ask you, twice at most, which feature you would like to see first.
+Answering is optional. If you vote, the app sends three pieces of information and nothing
+else: the survey identifier, the chosen feature and the app's language (French or
+English). No device or account identifier, no cookie, neither the app version nor the
+device model.</p>
+<p>The answer is received by a Google Apps Script script, which stores it with the time it
+was received in a Google spreadsheet that only we can access. Google, which hosts this
+service, sees the connection as it would for any website; our script does not receive the
+device's IP address.</p>
+<p>Answers are used only to decide the order of upcoming features. Individual votes are
+deleted once that decision is made, by 31 December 2027 at the latest; only the total per
+feature is kept. From 1 April 2027, the app no longer shows the survey and sends nothing,
+whatever its version.</p>
+
 <h2>What is stored on your device</h2>
 <p>The app keeps, on the device and only there:</p>
 <ul>
   <li>the list of your syncs — the folders chosen and their settings;</li>
   <li>a history of recent runs — number of files, volume, duration, errors;</li>
+  <li>while the survey runs: the order in which its options are shown to you, how many
+  times it has been shown, and your vote if you gave one, with the matching dates;</li>
   <li>the list of servers you added — for S3, the address, bucket name and access key
   ID; for SFTP, the address, port, user name, folder and the fingerprint of the server's
   key (something the server gives to anyone, not a secret);</li>
