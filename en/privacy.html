@@ -14,15 +14,17 @@
   <div class="marque">✓</div>
   <div>
     <h1>Privacy Policy</h1>
-    <p>CardSync · last updated: 9 December 2026</p>
+    <p>CardSync · last updated: 18 December 2026</p>
   </div>
 </header>
 
 <div class="encadre">
   <p><strong>CardSync collects nothing that identifies you.</strong> No account, no
-  tracking, no advertising, no analytics. Only one piece of information can reach us, until
-  31 March 2027: your answer to the survey offered in the app, if you choose to answer (see
-  <a href="#survey">“Survey”</a>). Your files only go where you send them. To connect
+  tracking, no advertising, no analytics. Two things can reach us: your answer to the
+  survey, until 31 March 2027, if you choose to answer (see <a href="#survey">“Survey”</a>);
+  and, if you subscribe to the CardSync Vault, your files, encrypted on the device, which we
+  cannot read (see <a href="#vault">“CardSync Vault”</a>). Outside the vault, your files
+  only go where you send them. To connect
   over SSH to an SFTP server, the app includes open-source libraries published by Apple
   (SwiftNIO, swift-crypto): they collect nothing, and their licenses can be read in the
   app.</p>
@@ -40,13 +42,14 @@
 
 <h2>What the app does with your files</h2>
 <p>It copies them from the folder or album you chose to the destination you chose: a
-folder, or an S3 or SFTP server you added yourself. Nothing else. Your files never go
+folder, an S3 or SFTP server you added yourself, or the CardSync Vault if you subscribe.
+Nothing else. Outside the vault, your files never go
 anywhere but your own storage and your own accounts.</p>
 
 <h2>Network use</h2>
-<p>Apart from the survey described below, CardSync contacts no server of ours: we have
-none. Traffic can happen in four cases,
-always between your device and your own accounts:</p>
+<p>Apart from the CardSync Vault, the photographers' slideshow and the survey, described
+below, CardSync contacts no server of ours. Traffic can happen in four other cases, always
+between your device and your own accounts:</p>
 <ul>
   <li>if you pick <strong>an S3 server you added</strong> as the destination, the app
   sends your files to it, directly, with the access keys you gave it. Over Wi-Fi only,
@@ -71,6 +74,27 @@ chose. Nothing passes through us, and we have access to nothing.</p>
 <p>If your server is on your local network — a NAS, a computer — iOS asks you to let
 CardSync access it. The app uses that only to reach that server.</p>
 
+<h2 id="vault">CardSync Vault (only if you subscribe)</h2>
+<p>The vault keeps a copy of your files away from home. Each file is encrypted on your
+device (AES-GCM) before it leaves, together with its name, size and date. The key that
+opens them is in your iCloud Keychain and on the recovery key you write down: we never
+have it, and we cannot read your files.</p>
+<p>What our server receives and keeps: the purchase proof signed by the App Store
+(transaction identifier, plan, dates), from which it derives a vault identifier not tied
+to your name; the encrypted size of each file and its upload date; the space used and the
+retrieval consumed. No name, no email address, no device identifier. The server keeps no
+connection log: only its errors are recorded, without IP address, and kept 30 days.</p>
+<p>Where: at Amazon Web Services, in Paris (European Union), our host. Downloads go
+through Amazon CloudFront. How long: as long as you subscribe, then at least 30 days after
+the subscription ends. You can delete your files at any time from the app.</p>
+
+<h2 id="slideshow">Photographers' slideshow</h2>
+<p>During a copy, the app can show photos by partner photographers. It downloads their list
+and images from an Amazon S3 storage space in Paris that belongs to us: it sends nothing
+there, uses no cookie, and only identifies itself as “CardSync”. Amazon sees the
+connection as for any website; we keep no log of these downloads. If you say what you
+shoot, the answer stays on the device and is only used to pick the photos.</p>
+
 <h2 id="survey">Survey (until 31 March 2027)</h2>
 <p>CardSync may ask you, twice at most, which feature you would like to see first.
 Answering is optional. If you vote, the app sends three pieces of information and nothing
@@ -93,6 +117,10 @@ whatever its version.</p>
   <li>a history of recent runs — number of files, volume, duration, errors;</li>
   <li>while the survey runs: the order in which its options are shown to you, how many
   times it has been shown, and your vote if you gave one, with the matching dates;</li>
+  <li>if you subscribe to the vault: the key that encrypts your files, in the iCloud
+  Keychain, which your Apple devices share to reopen the vault;</li>
+  <li>for the slideshow: your answer to “What kind of photographer are you?” and the photos
+  already downloaded;</li>
   <li>the list of servers you added — for S3, the address, bucket name and access key
   ID; for SFTP, the address, port, user name, folder and the fingerprint of the server's
   key (something the server gives to anyone, not a secret);</li>
