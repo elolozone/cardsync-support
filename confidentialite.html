@@ -14,7 +14,7 @@
   <div class="marque">✓</div>
   <div>
     <h1>Politique de confidentialité</h1>
-    <p>CardSync · dernière mise à jour : 18 décembre 2026</p>
+    <p>CardSync · dernière mise à jour : 21 décembre 2026</p>
   </div>
 </header>
 
@@ -41,14 +41,15 @@
 
 <h2>Ce que l'app fait de vos fichiers</h2>
 <p>Elle les copie du dossier ou de l'album que vous avez choisi vers la destination que
-vous avez choisie : un dossier, un serveur S3 ou SFTP que vous avez vous-même ajouté, ou le
-coffre CardSync si vous y êtes abonné. Rien d'autre. Hors du coffre, vos fichiers ne vont jamais ailleurs que sur vos propres supports et vos
+vous avez choisie : un dossier, le dossier CardSync de votre iCloud Drive, un serveur S3 ou
+SFTP que vous avez vous-même ajouté, un compte Google Drive ou OneDrive que vous avez
+connecté, ou le coffre CardSync si vous y êtes abonné. Rien d'autre. Hors du coffre, vos fichiers ne vont jamais ailleurs que sur vos propres supports et vos
 propres comptes.</p>
 
 <h2>Utilisation du réseau</h2>
 <p>En dehors du coffre CardSync, du diaporama des photographes et du sondage, décrits plus
 bas, CardSync ne contacte aucun serveur qui nous appartienne. Du trafic peut avoir lieu dans
-quatre autres cas, et toujours entre votre appareil et vos propres comptes :</p>
+cinq autres cas, et toujours entre votre appareil et vos propres comptes :</p>
 <ul>
   <li>si vous choisissez comme destination un <strong>serveur S3 que vous avez
   ajouté</strong>, l'app y envoie vos fichiers, directement, avec les clés d'accès que
@@ -63,18 +64,59 @@ quatre autres cas, et toujours entre votre appareil et vos propres comptes :</p>
   demande au serveur de calculer l'empreinte des fichiers qu'il a rangés, ou, s'il ne
   sait pas le faire, les relit. En Wi-Fi seulement, sauf si vous autorisez les données
   cellulaires pour ce serveur ;</li>
+  <li>si vous choisissez comme destination un <strong>compte Google Drive ou OneDrive que
+  vous avez connecté</strong>, l'app y envoie vos fichiers, directement, chez Google ou
+  chez Microsoft (voir <a href="#google-microsoft">« Google Drive et OneDrive »</a>). En
+  Wi-Fi seulement, sauf si vous autorisez les données cellulaires pour ce compte ;</li>
   <li>si vous demandez la sauvegarde de photos qui ne sont plus stockées sur l'appareil,
   iOS les <strong>récupère depuis votre photothèque iCloud</strong>. Cette option se
   désactive dans les réglages de chaque synchro ;</li>
   <li>si vous choisissez comme source ou comme destination un dossier hébergé par un
-  service en ligne — iCloud Drive, Dropbox, Google Drive… — <strong>c'est ce service qui
-  télécharge ou téléverse</strong> les fichiers, via le système.</li>
+  service en ligne — iCloud Drive, Dropbox, Google Drive… —, ou comme destination le
+  dossier CardSync de votre iCloud Drive, <strong>c'est ce service qui télécharge ou
+  téléverse</strong> les fichiers, via le système. Pour iCloud Drive, ce service est
+  Apple, avec votre compte iCloud.</li>
 </ul>
-<p>Dans les quatre cas, l'échange se fait entre votre appareil et le compte ou le
+<p>Dans les cinq cas, l'échange se fait entre votre appareil et le compte ou le
 serveur que vous avez choisi. Rien ne transite par nous, et nous n'avons accès à rien.</p>
 <p>Si votre serveur se trouve sur votre réseau local — un NAS, un ordinateur — iOS vous
 demande d'autoriser CardSync à y accéder. L'app ne s'en sert que pour joindre ce
 serveur.</p>
+
+<h2 id="google-microsoft">Google Drive et OneDrive (seulement si vous connectez un compte)</h2>
+<p>Pour connecter un compte, CardSync ouvre la page de connexion de Google ou de Microsoft
+dans une fenêtre d'iOS. Vous y entrez votre mot de passe : CardSync ne le voit jamais. Il
+reçoit en échange un jeton de connexion, gardé dans le trousseau de l'appareil.</p>
+<p>Les autorisations demandées :</p>
+<ul>
+  <li><strong>Google Drive</strong> : l'accès aux seuls fichiers et dossiers que CardSync a
+  lui-même créés (autorisation « drive.file »). CardSync ne voit pas, et ne peut pas ouvrir,
+  vos autres fichiers. Il lit aussi l'adresse de votre compte, pour vous montrer lequel est
+  connecté ;</li>
+  <li><strong>OneDrive</strong> : la lecture et l'écriture de vos fichiers OneDrive
+  (« Files.ReadWrite »), la lecture de votre nom et de votre adresse (« User.Read »), pour
+  vous montrer quel compte est connecté, et le maintien de la connexion
+  (« offline_access »), pour ne pas vous la redemander à chaque copie. CardSync n'utilise
+  cet accès que dans son dossier « CardSync ».</li>
+</ul>
+<p>Ce que CardSync en fait : il range vos copies dans le dossier « CardSync » de votre
+compte. Pour savoir ce qui y est déjà et vérifier chaque envoi, il lit le nom, la taille, la
+date et l'empreinte des fichiers de ce dossier. Chaque fichier envoyé est comparé à
+l'original grâce à l'empreinte calculée par le service ; si vous activez la relecture, il
+est aussi retéléchargé. CardSync ne supprime qu'un fichier qu'il vient d'envoyer et qui n'a
+pas pu être vérifié. En mode miroir, un fichier qui a disparu de la source est déplacé dans
+un dossier daté, jamais supprimé.</p>
+<p>Rien ne passe par nous. Les données de vos comptes Google et Microsoft ne nous sont pas
+transmises, ne sont transmises à personne d'autre, et ne servent ni à la publicité ni à
+entraîner une intelligence artificielle. L'utilisation des données reçues des API Google
+respecte le <a href="https://developers.google.com/terms/api-services-user-data-policy">règlement
+sur les données utilisateur des services d'API Google</a>, y compris ses exigences
+d'utilisation limitée.</p>
+<p>Pour déconnecter un compte, supprimez-le dans CardSync : le jeton est effacé du
+trousseau. Vous pouvez aussi retirer l'accès de CardSync depuis votre compte, sur
+<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> ou
+sur <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>.
+Vos fichiers restent dans votre Drive ou votre OneDrive.</p>
 
 <h2 id="coffre">Coffre CardSync (seulement si vous vous y abonnez)</h2>
 <p>Le coffre garde une copie de vos fichiers hors de chez vous. Chaque fichier est chiffré
@@ -131,11 +173,16 @@ n'affiche plus le sondage et n'envoie plus rien, quelle que soit sa version.</p>
   <li>la liste des serveurs que vous avez ajoutés — pour S3, l'adresse, le nom du bucket
   et l'identifiant de clé ; pour SFTP, l'adresse, le port, le nom d'utilisateur, le
   dossier et l'empreinte de la clé du serveur (une information que le serveur donne à
-  tout le monde, pas un secret) ;</li>
+  tout le monde, pas un secret) ; pour Google Drive et OneDrive, l'adresse ou le nom du
+  compte et son identifiant chez le service ;</li>
+  <li>pour Google Drive et OneDrive : le suivi des envois en cours, pour reprendre un gros
+  fichier là où il s'était arrêté ;</li>
   <li>ce qui ouvre chaque serveur, dans le trousseau de l'appareil : la <strong>clé
   secrète</strong> S3, ou le <strong>mot de passe</strong> SFTP, ou la <strong>clé
-  privée</strong> que l'app a créée sur l'appareil pour SFTP. Elle n'en sort jamais :
-  seule la partie publique d'une clé se montre, pour que vous l'ajoutiez à votre
+  privée</strong> que l'app a créée sur l'appareil pour SFTP, ou le <strong>jeton de
+  connexion</strong> Google ou Microsoft. Rien de cela ne sort de l'appareil, sauf le
+  jeton, envoyé seulement à Google ou à Microsoft ; d'une clé SFTP, seule la partie
+  publique se montre, pour que vous l'ajoutiez à votre
   serveur. Rien de tout cela n'est réaffiché, ni synchronisé par iCloud, ni emporté dans
   une sauvegarde vers un autre appareil.</li>
 </ul>
