@@ -14,7 +14,7 @@
   <div class="marque">✓</div>
   <div>
     <h1>Privacy Policy</h1>
-    <p>CardSync · last updated: 18 December 2026</p>
+    <p>CardSync · last updated: 21 December 2026</p>
   </div>
 </header>
 
@@ -42,13 +42,14 @@
 
 <h2>What the app does with your files</h2>
 <p>It copies them from the folder or album you chose to the destination you chose: a
-folder, an S3 or SFTP server you added yourself, or the CardSync Vault if you subscribe.
+folder, the CardSync folder in your iCloud Drive, an S3 or SFTP server you added yourself,
+a Google Drive or OneDrive account you connected, or the CardSync Vault if you subscribe.
 Nothing else. Outside the vault, your files never go
 anywhere but your own storage and your own accounts.</p>
 
 <h2>Network use</h2>
 <p>Apart from the CardSync Vault, the photographers' slideshow and the survey, described
-below, CardSync contacts no server of ours. Traffic can happen in four other cases, always
+below, CardSync contacts no server of ours. Traffic can happen in five other cases, always
 between your device and your own accounts:</p>
 <ul>
   <li>if you pick <strong>an S3 server you added</strong> as the destination, the app
@@ -62,17 +63,54 @@ between your device and your own accounts:</p>
   connect if it changes. It asks the server to compute the digest of the files it stored
   or, if the server cannot do that, reads them back. Over Wi-Fi only, unless you allow
   cellular data for that server;</li>
+  <li>if you pick <strong>a Google Drive or OneDrive account you connected</strong> as the
+  destination, the app sends your files to it, directly, at Google or Microsoft (see
+  <a href="#google-microsoft">“Google Drive and OneDrive”</a>). Over Wi-Fi only, unless
+  you allow cellular data for that account;</li>
   <li>if you ask to back up photos no longer stored on the device, iOS <strong>fetches
   them from your iCloud photo library</strong>. This can be turned off in each sync's
   settings;</li>
   <li>if you pick a folder hosted by an online service — iCloud Drive, Dropbox, Google
-  Drive… — as source or destination, <strong>that service downloads or uploads</strong>
-  the files, through the system.</li>
+  Drive… — as source or destination, or the CardSync folder in your iCloud Drive as
+  destination, <strong>that service downloads or uploads</strong> the files, through the
+  system. For iCloud Drive, that service is Apple, with your iCloud account.</li>
 </ul>
-<p>In all four cases the exchange is between your device and the account or server you
+<p>In all five cases the exchange is between your device and the account or server you
 chose. Nothing passes through us, and we have access to nothing.</p>
 <p>If your server is on your local network — a NAS, a computer — iOS asks you to let
 CardSync access it. The app uses that only to reach that server.</p>
+
+<h2 id="google-microsoft">Google Drive and OneDrive (only if you connect an account)</h2>
+<p>To connect an account, CardSync opens Google's or Microsoft's sign-in page in an iOS
+window. You enter your password there: CardSync never sees it. In return it receives a
+sign-in token, kept in the device's keychain.</p>
+<p>The permissions requested:</p>
+<ul>
+  <li><strong>Google Drive</strong>: access only to the files and folders CardSync created
+  itself (the “drive.file” permission). CardSync cannot see or open your other files. It
+  also reads your account's address, to show you which account is connected;</li>
+  <li><strong>OneDrive</strong>: reading and writing your OneDrive files
+  (“Files.ReadWrite”), reading your name and address (“User.Read”), to show you which
+  account is connected, and keeping you signed in (“offline_access”), so you are not asked
+  again at every copy. CardSync uses this access only in its “CardSync” folder.</li>
+</ul>
+<p>What CardSync does with it: it stores your copies in the “CardSync” folder of your
+account. To know what is already there and to check each upload, it reads the name, size,
+date and checksum of the files in that folder. Each uploaded file is compared with the
+original using the checksum computed by the service; if you turn on read-back, it is also
+downloaded again. CardSync only deletes a file it has just uploaded and could not verify.
+In mirror mode, a file that has disappeared from the source is moved to a dated folder,
+never deleted.</p>
+<p>Nothing passes through us. Data from your Google and Microsoft accounts is not sent to
+us, is not shared with anyone else, and is used neither for advertising nor to train
+artificial intelligence. CardSync's use of information received from Google APIs adheres to
+the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>To disconnect an account, delete it in CardSync: the token is erased from the keychain.
+You can also remove CardSync's access from your account, at
+<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> or
+<a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>. Your
+files stay in your Drive or OneDrive.</p>
 
 <h2 id="vault">CardSync Vault (only if you subscribe)</h2>
 <p>The vault keeps a copy of your files away from home. Each file is encrypted on your
@@ -123,11 +161,16 @@ whatever its version.</p>
   already downloaded;</li>
   <li>the list of servers you added — for S3, the address, bucket name and access key
   ID; for SFTP, the address, port, user name, folder and the fingerprint of the server's
-  key (something the server gives to anyone, not a secret);</li>
+  key (something the server gives to anyone, not a secret); for Google Drive and
+  OneDrive, the account's address or name and its identifier at the service;</li>
+  <li>for Google Drive and OneDrive: the progress of uploads under way, to resume a large
+  file where it stopped;</li>
   <li>what opens each server, in the device's keychain: the S3 <strong>secret
   key</strong>, or the SFTP <strong>password</strong>, or the <strong>private
-  key</strong> the app created on the device for SFTP. It never leaves: only the public
-  half of a key is shown, so you can add it to your server. None of it is displayed
+  key</strong> the app created on the device for SFTP, or the Google or Microsoft
+  <strong>sign-in token</strong>. None of it leaves the device, except the token, sent
+  only to Google or Microsoft; of an SFTP key, only the public
+  half is shown, so you can add it to your server. None of it is displayed
   again, synced by iCloud, or carried over in a backup to another device.</li>
 </ul>
 <p>The first two files are visible in the Files app, under <code>On My iPhone ›
