@@ -31,10 +31,15 @@ par exemple une carte mémoire, ou un album de votre photothèque.</p>
 </ul>
 
 <div class="encadre">
-  <p><strong>Gardez l'écran de CardSync affiché pendant la copie.</strong> iOS suspend les
-  apps passées en arrière-plan et ne maintient pas l'accès aux volumes externes. L'app
-  empêche la mise en veille automatique ; si vous quittez, la copie s'arrête proprement
-  et reprend là où elle en était au lancement suivant.</p>
+  <p><strong>Dès iOS 26, une copie lancée continue quand vous passez à une autre app.</strong>
+  iOS montre son avancement dans une activité en direct, d'où vous pouvez l'arrêter. Il peut
+  aussi refuser de la poursuivre, ou l'arrêter s'il manque de ressources : sous le bouton
+  <strong>Interrompre</strong>, CardSync indique si vous pouvez quitter l'écran.</p>
+  <p><strong>Gardez CardSync affichée</strong> pendant l'analyse, pour une copie depuis la
+  photothèque et avec un iOS plus ancien que 26. Avec deux destinations, l'envoi au coffre ou
+  au serveur ne démarre que lorsque CardSync est à l'écran. L'app empêche la mise en veille
+  automatique.
+  Après un arrêt, la synchro suivante ne copie que ce qui manque.</p>
 </div>
 
 <h2>Quels supports</h2>
@@ -58,7 +63,7 @@ en mémoire : <strong>une vidéo de 4 Go ne consomme pas plus de mémoire qu'une
 donc pas une limite.</p>
 <p>Pour les copies qui durent, c'est la <strong>reprise</strong> qui compte. Chaque fichier
 n'apparaît sous son nom définitif qu'une fois complet et vérifié, et l'analyse suivante
-compare les deux côtés : relancer après une interruption — écran quitté, support
+compare les deux côtés : relancer après une interruption — app fermée, support
 débranché, batterie — ne recopie que ce qui manque réellement. Sur un jeu de plusieurs
 dizaines de milliers de fichiers, cette analyse reste affaire de secondes, et les fichiers
 déjà vérifiés ne sont jamais refaits.</p>

@@ -31,10 +31,14 @@ memory card, or an album from your photo library.</p>
 </ul>
 
 <div class="encadre">
-  <p><strong>Keep CardSync on screen while it copies.</strong> iOS suspends apps sent to
-  the background and does not keep external volumes available to them. The app prevents
-  the screen from locking; if you leave, the copy stops cleanly and resumes where it left
-  off next time.</p>
+  <p><strong>On iOS 26 and later, a copy you have started keeps going when you switch to
+  another app.</strong> iOS shows its progress in a Live Activity, where you can stop it. iOS
+  may also refuse to carry it on, or stop it when resources run short: under the
+  <strong>Stop</strong> button, CardSync tells you whether you can leave.</p>
+  <p><strong>Keep CardSync on screen</strong> during the analysis, for a copy from the photo
+  library and on any iOS older than 26. With two destinations, the upload to the vault or the
+  server only starts while CardSync is on screen. The app prevents the screen from locking.
+  After a stop, the next sync copies only what is missing.</p>
 </div>
 
 <h2>Which drives</h2>
@@ -57,7 +61,7 @@ reading it, rather than copying an empty placeholder.</p>
 for a verified 4 GB copy. File size is therefore not a limit.</p>
 <p>For copies that take a while, what matters is <strong>resuming</strong>. A file only
 appears under its final name once complete and verified, and the next analysis compares
-both sides: running it again after an interruption — screen left, drive unplugged, battery
+both sides: running it again after an interruption — app closed, drive unplugged, battery
 — copies only what is genuinely missing. On a set of several tens of thousands of files
 that analysis remains a matter of seconds, and files already verified are never redone.</p>
 
